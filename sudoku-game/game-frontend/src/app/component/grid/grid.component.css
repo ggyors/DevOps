@@ -1,0 +1,113 @@
+
+div {
+  --size-cell: 80px;
+  --nb-cell: 9;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--nb-cell), var(--size-cell));
+  width: calc(var(--size-cell) * var(--nb-cell) + 10px);
+  height: calc(var(--size-cell) * var(--nb-cell) + 10px);
+  border: 6px solid black;
+  position: absolute;
+}
+
+
+.tile{
+  position: relative;
+  width: calc(var(--size-cell));
+  height: calc(var(--size-cell));
+  border-collapse: collapse;
+  background-color: white;
+  justify-content: center;
+  display: flex;
+  font-size: calc(var(--size-cell)*0.4);
+  font-weight: bold;
+  cursor: pointer;
+
+}
+
+.tile:hover {
+  background-color: #d3d36c;
+}
+
+.tileSelect{
+  position: relative;
+  width: calc(var(--size-cell));
+  height: calc(var(--size-cell));
+  border: 1px solid black;
+  border-collapse: collapse;
+  background-color: white;
+  justify-content: center;
+  align-content: center;
+  display: flex;
+  font-size: calc(var(--size-cell)*0.4);
+  font-weight: bold;
+  cursor: pointer;
+
+}
+
+.tileSelect:hover {
+  background-color: #d3d36c;
+}
+
+.invalid{
+  background-color: #dc3131;
+}
+
+.invalid:hover{
+  background-color: #f17575;
+}
+
+
+.displayOption {
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tileSelect[data-y="2"] {
+  border-bottom: 3px solid black;
+}
+
+.tileSelect[data-y="5"] {
+  border-bottom: 3px solid black;
+}
+
+.tileSelect[data-x="3"] {
+  border-left: 3px solid black;
+}
+
+
+.tileSelect[data-x="6"] {
+  border-left: 3px solid black;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.panelControl {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.suggestionText {
+  word-wrap:break-word;
+  user-select: none;
+  pointer-events: none;
+  position: absolute;
+  font-size: calc(var(--size-cell)*0.18);
+  font-weight: bold;
+  color: rgba(118, 118, 118, 0.31);
+  margin-left: 2px;
+}
+

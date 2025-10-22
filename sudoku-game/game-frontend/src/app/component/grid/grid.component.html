@@ -1,0 +1,29 @@
+<div class="content">
+  <div class='board' layout-wrap>
+    <ng-container *ngFor="let _ of [].constructor(9);let y = index">
+      <ng-container *ngFor="let _ of [].constructor(9);let x = index">
+        <div class="tile" (contextmenu)="false">
+          <mat-select  name="select{{x}}{{y}}" [ioMatSelect] (matSelectBinder)="setValue($event, x,y)" [ioClick] (clickBinder)="directSet($event, x,y)" [ngClass]="{'tileSelect':true,'invalid':gameService.currentGame.grid[x][y].invalidMove}" *ngIf="gameService.currentGame"  [(ngModel)]="grid[x][y]"  [attr.data-x]=x [attr.data-y]=y >
+
+            <div *ngIf="!gameService.currentGame.grid[x][y].locked">
+              <mat-option class="displayOption" *ngFor="let option of [undefined,1,2,3,4,5,6,7,8,9]" [value]="option">
+                {{option}}
+              </mat-option>
+            </div>
+            <div *ngIf="gameService.currentGame.grid[x][y].locked">
+              <mat-option class="displayOption" [value]="gameService.currentGame.grid[x][y].value">
+                {{gameService.currentGame.grid[x][y].value}}
+              </mat-option>
+            </div>
+          </mat-select>
+            <p *ngIf="gameService.currentGame && gameService.currentGame!.grid[x][y].value === undefined && gameService.currentGame?.getHintEnabled()" class="suggestionText">
+              {{SetToString(gameService.currentGame!.grid[x][y].suggestionMove)}}
+            </p>
+          </div>
+
+
+      </ng-container>
+    </ng-container>
+
+  </div>
+</div>

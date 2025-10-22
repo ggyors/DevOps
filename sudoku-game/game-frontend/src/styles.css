@@ -1,0 +1,50 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "../node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css";
+
+/* .tile-select-html .mat-select-arrow-wrapper {
+  visibility: collapse;
+}
+*/
+
+.mat-option-text:hover {
+  background-color: #d3d36c;
+}
+
+.mat-option-text {
+  font-size: calc(var(--size-cell)*0.40);
+  font-weight: bold;
+}
+
+.mat-option {
+  height: 28px !important;
+  line-height: 28px !important;
+}
+
+.mat-select-arrow-wrapper {
+  visibility: collapse;
+}
+
+.mat-select-trigger{
+  display: unset!important;
+  width: calc(var(--size-cell));
+  height: calc(var(--size-cell));
+}
+
+.mat-select-value-text {
+  width: calc(var(--size-cell));
+  height: calc(var(--size-cell));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: center;
+
+}
+
+
+.mat-select-panel{
+  max-height:308px!important;
+}
+
+

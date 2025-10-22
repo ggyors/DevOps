@@ -1,0 +1,108 @@
+stages:
+  - test
+  - build
+  - deploy
+
+# Job de test pour le backend
+test_backend:
+  stage: test
+  image: maven:3.6.3-openjdk-17
+  script:
+    - cd sudoku-game/game-backend
+    - mvn -B -DskipTests=false test
+  artifacts:
+    paths:
+      - sudoku-game/game-backend/target/surefire-reports/
+    expire_in: 1 week
+
+# Job de test pour le frontend
+test_frontend:
+  stage: test
+  image: node:18
+  variables:
+    SNYK_TOKEN: $SNYK_TOKEN
+  before_script:
+    - cd sudoku-game/game-frontend
+    - npm install -g @angular/cli
+    - npm ci
+    - npm install -g snyk # Installe Snyk globalement
+  script:
+    - npm run lint | tee eslint-report.txt # Exécute ESLint et stoppe en cas d'erreur
+    - snyk test --json | tee snyk-report.json # Exécute Snyk et stoppe en cas d'erreur
+  artifacts:
+    paths:
+      - sudoku-game/game-frontend/eslint-report.txt
+      - sudoku-game/game-frontend/snyk-report.json
+    expire_in: 1 week
+
+# Job de build du backend
+build_backend:
+  stage: build
+  image: maven:3.6.3-openjdk-17
+  script:
+    - cd sudoku-game/game-backend
+    - mvn clean package
+  artifacts:
+    paths:
+      - sudoku-game/game-backend/target/*.jar
+    expire_in: 1 week
+
+# Job de build du frontend
+build_frontend:
+  stage: build
+  image: node:18
+  before_script:
+    - cd sudoku-game/game-frontend
+    - npm install -g @angular/cli
+  script:
+    - npm ci
+    - ng build
+  artifacts:
+    paths:
+      - sudoku-game/game-frontend/dist/
+    expire_in: 1 week
+
+docker-back:
+  image:
+    name: gcr.io/kaniko-project/executor:v1.5.1-debug
+    entrypoint: [""]
+  stage: deploy
+  rules:
+    - changes:
+        - "*.md"
+        - "*.spec.ts"
+        - "*/src/test/*"
+      when: never
+    - changes:
+        - "game-backend/**/*"
+        - ".gitlab-ci.yml"
+      when: always
+  dependencies:
+    - build_backend
+  script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - /kaniko/executor --context $CI_PROJECT_DIR/sudoku-game/game-backend --dockerfile $CI_PROJECT_DIR/sudoku-game/game-backend/Dockerfile --destination $CI_REGISTRY_IMAGE/game-back:latest
+
+
+docker-front:
+  image:
+    name: gcr.io/kaniko-project/executor:v1.5.1-debug
+    entrypoint: [""]
+  stage: deploy
+  dependencies:
+    - build_frontend
+  rules:
+    - changes:
+        - "*.md"
+        - "*.spec.ts"
+        - "*/src/test/*"
+      when: never
+    - changes:
+        - "game-frontend/*"
+        - ".gitlab-ci.yml"
+      when: always
+  script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - /kaniko/executor --context $CI_PROJECT_DIR/sudoku-game/game-frontend --dockerfile $CI_PROJECT_DIR/sudoku-game/game-frontend/Dockerfile --destination $CI_REGISTRY_IMAGE/game-front:latest

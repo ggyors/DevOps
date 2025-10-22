@@ -1,0 +1,76 @@
+<div class="container">
+  <div class="history-container">
+    <io-tree-history style="height: 80%" [style.width]="'35%'" [svgIconSize]="200" [rootRenderer]="rootRenderer()">
+    </io-tree-history>
+  </div>
+  <div class="board-container">
+    <app-grid></app-grid>
+  </div>
+  <div class="card card-info">
+    <div class="card-body">
+      <h3>GAME INFORMATIONS</h3>
+      <ng-template #contentCanvas let-offcanvas class="offcanvas-xxl">
+        <div class="offcanvas-header">
+          <h4 class="offcanvas-title">LeaderBoard</h4>
+          <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss('Cross click')"></button>
+        </div>
+        <div class="offcanvas-body">
+
+          <table class="table table-striped" *ngIf="gameService.currentGame!.getLeaderboard().length > 0">
+            <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Player Name</th>
+              <th scope="col">Score</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let score of gameService.currentGame?.getLeaderboard();let id=index;">
+              <th scope="row">{{id}}</th>
+              <td>{{ score.playerName }}</td>
+              <td>{{ score.score | number }}</td>
+            </tr>
+            </tbody>
+          </table>
+
+          <h5 *ngIf="gameService.currentGame!.getLeaderboard().length === 0">No leaderboard for this map :(</h5>
+          <div class="text-end">
+            <button type="button" class="btn btn-outline-dark" (click)="offcanvas.close('Close click')">Close</button>
+          </div>
+        </div>
+      </ng-template>
+      <button class="btn btn-lg btn-outline-primary mb-2 me-2 info-element" (click)="openEnd(contentCanvas)">LEADERBOARD</button>
+      <h5 class="info-element">Number of moves : {{gameService.currentGame?.getCurrentScore()}}</h5>
+
+      <h5 class="info-element">Player name :
+        <input *ngIf="gameService.currentGame"  type="text" matInput [formControl]="playerNameControl" [(ngModel)]="gameService.currentGame.currentScore.playerName" [errorStateMatcher]="matcher" style="height: 50px;border: 1px solid #bababa;margin-top:15px"/>
+      </h5>
+      <mat-error *ngIf="(playerNameControl.hasError('minlength') || playerNameControl.hasError('maxlength') || playerNameControl.hasError('pattern'))  && !playerNameControl.hasError('required')">
+        Please enter a valid Player Name : 3-20 characters (letters, numbers, and underscores only)
+      </mat-error>
+      <mat-error *ngIf="playerNameControl.hasError('required')">
+        Player Name is <strong>required</strong>
+      </mat-error>
+      <mat-checkbox class="info-element" disabled="disabled" checked="{{gameService.currentGame?.getHintEnabled()}}">do i have suggestions ?</mat-checkbox>
+      <br>
+      <button mat-raised-button color="primary" class="info-element" (click)="router.navigate(['/menu'])">Go Back To Menu</button>
+
+    </div>
+  </div>
+</div>
+
+
+<ng-template #contentModal let-modal>
+  <div class="modal-header">
+    <h2 class="modal-title" id="modal-basic-title">CONGRATS</h2>
+  </div>
+  <div class="modal-body" style="text-align: center">
+    <h4>congratulation {{gameService.currentGame?.getCurrentName()}} you have won with {{gameService.currentGame?.getCurrentScore()}} moves</h4>
+    <img src="{{getPreview().src}}" style="width:100%">
+    <p *ngIf="gameService.currentGame?.getHintEnabled()">I'm sorry but you had hints, if we save your score that would be unfair for our sudoku pro players who trained hard :) </p>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="modal.close('Quit game');this.router.navigate(['/menu'])">Quit Game</button>
+  </div>
+</ng-template>

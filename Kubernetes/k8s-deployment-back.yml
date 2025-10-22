@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  namespace: game
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      imagePullSecrets:
+        - name: secret-insa
+      containers:
+        - name: backend-container
+          image: gitlab.insa-rennes.fr:5050/gabriel.gyors/projet-do-leboulaire-gyors/game-back:latest
+          ports:
+            - containerPort: 4445
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+    name: backend-service
+    namespace: game
+spec:
+    type: ClusterIP
+    selector:
+        app: backend
+    ports:
+      - name: http
+        port: 4445

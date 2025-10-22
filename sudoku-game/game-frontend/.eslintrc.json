@@ -1,0 +1,92 @@
+{
+  "root": true,
+  "ignorePatterns": ["dist/**/*", "node_modules/**/*", "cypress.config.ts", "cypress","src/app/component/game/game.component.spec.ts","src/app/component/grid/grid.component.spec.ts","src/app/models/game.spec.ts","src/app/component/menu/menu.component.spec.ts"],
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "parser": "@typescript-eslint/parser",
+      "parserOptions": {
+        "project": "./tsconfig.json"
+      },
+      "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended",
+        "plugin:@angular-eslint/recommended",
+        "plugin:unicorn/recommended",
+        "plugin:security/recommended-legacy"
+      ],
+      "plugins": ["unicorn", "security", "@angular-eslint"],
+      "rules": {
+        //unicorn tests
+        "unicorn/prevent-abbreviations": "off",
+        "unicorn/filename-case": [
+          "error",
+          {
+            "case": "kebabCase"
+          }
+        ],
+        "unicorn/prefer-ternary": "warn",
+        "unicorn/no-array-for-each": "warn",
+        "unicorn/consistent-function-scoping": "off",
+        "unicorn/no-new-array": "warn",
+        "unicorn/no-useless-undefined": "warn",
+        "unicorn/prefer-spread": "warn",
+        "unicorn/prefer-top-level-await": "warn",
+        "unicorn/no-array-callback-reference": "warn",
+
+        //security tests
+        "security/detect-object-injection": "warn",
+
+        // TypeScript-specific rules
+        "@typescript-eslint/no-unused-vars": "error", // Signale les variables inutilisées
+        "@typescript-eslint/no-explicit-any": "warn", // Avertit de l'utilisation de "any"
+        "@typescript-eslint/explicit-function-return-type": "warn", // Encourage à définir les types de retour des fonctions
+        "@typescript-eslint/no-empty-function": "warn", // Avertit des fonctions vides
+        "@typescript-eslint/consistent-type-definitions": ["error", "interface"], // Préfère les "interface" aux "type" pour les objets
+        "@typescript-eslint/no-inferrable-types": "warn", // Avertit de l'inférence de type inutile
+
+        // General rules
+        "no-console": "warn", // Avertit de l'utilisation de "console.log"
+        "no-debugger": "error", // Empêche l'utilisation de "debugger"
+        "eqeqeq": ["error", "always"], // Enforce l'utilisation de "===" et "!==" au lieu de "==" et "!="
+        "curly": "error", // Exige des accolades autour des blocs "if", "else", etc.
+        "prefer-const": "warn", // Encourage l'utilisation de "const" pour les variables non modifiées
+
+        // Angular-specific rules
+        "@angular-eslint/component-class-suffix": [
+          "error",
+          {
+            "suffixes": ["Component"]
+          }
+        ], // Force les classes de composant à avoir le suffixe "Component"
+        "@angular-eslint/directive-class-suffix": [
+          "error",
+          {
+            "suffixes": ["Directive"]
+          }
+        ], // Force les classes de directive à avoir le suffixe "Directive"
+        "@angular-eslint/no-empty-lifecycle-method": "warn", // Avertit des méthodes de cycle de vie vides
+        "@angular-eslint/no-host-metadata-property": "error", // Empêche l'utilisation de `host` dans les métadonnées
+        "@angular-eslint/no-input-rename": "error", // Empêche le renommage des entrées
+        "@angular-eslint/no-output-native": "error", // Empêche l'utilisation des événements natifs dans `@Output`
+        "@angular-eslint/no-output-on-prefix": "error", // Empêche les noms d'événements commençant par "on"
+        "@angular-eslint/prefer-on-push-component-change-detection": "warn" // Encourage l'utilisation de "OnPush" pour les composants
+      }
+    },
+    {
+      "files": ["*.html"],
+      "extends": ["plugin:@angular-eslint/template/recommended"],
+      "rules": {
+        "@angular-eslint/template/no-any": "warn", // Avertit de l'utilisation de "any" dans les templates
+        "@angular-eslint/template/i18n": [
+          "warn",
+          {
+            "checkId": true,
+            "checkText": true,
+            "checkAttributes": true
+          }
+        ]
+      }
+    }
+  ]
+}

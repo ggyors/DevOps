@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  namespace: game
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend-container
+          image: gitlab.insa-rennes.fr:5050/gabriel.gyors/projet-do-leboulaire-gyors/game-front:latest
+          ports:
+            - containerPort: 4200
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+    name: frontend-service
+    namespace: game
+spec:
+    type: ClusterIP
+    selector:
+        app: frontend
+    ports:
+      - name: http
+        port: 4200

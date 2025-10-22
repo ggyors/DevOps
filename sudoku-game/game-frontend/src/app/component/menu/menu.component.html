@@ -1,0 +1,38 @@
+<div class="menuContainer">
+  <mat-form-field class="Menu" appearance="fill">
+    <mat-label>Player Name</mat-label>
+    <input type="text" matInput [formControl]="playerNameControl" [(ngModel)]="playerName" [errorStateMatcher]="matcher"
+           placeholder="Ex. ArnoBL_42">
+    <mat-error *ngIf="(playerNameControl.hasError('minlength') || playerNameControl.hasError('maxlength') || playerNameControl.hasError('pattern'))  && !playerNameControl.hasError('required')">
+      Please enter a valid Player Name : 3-20 characters (letters, numbers, and underscores only)
+    </mat-error>
+    <mat-checkbox [(ngModel)]="suggestionsFlip">Do you need suggestions ? (score will not be saved)</mat-checkbox>
+    <br/>
+    <mat-select class="difficultySelect" placeholder="Difficulty" [(value)]="difficultySelect">
+      <mat-option class="difficultySelectText" *ngFor="let difficulty of difficulties" [value]="difficulty">
+        {{difficulty}}
+      </mat-option>
+    </mat-select>
+    <button  class="RandomGameButton" mat-raised-button color="primary" (click)="startNewRandomGame()">Generate Random grid</button>
+  </mat-form-field>
+</div>
+
+
+<ngb-carousel *ngIf="maps.length > 0" class="carouselContainer">
+  <ng-template ngbSlide *ngFor="let map of maps" >
+    <div class="picsum-img-wrapper">
+      <img [src]="map.image" alt="{{map.id}}" />
+    </div>
+    <div class="carousel-caption">
+      <h3 class="IDIndicator"></h3>
+      <button class="IDGameButton" mat-raised-button color="primary"
+              type="button"
+              ngbPopover="GAME N°{{map.id}}"
+              popoverClass="popov"
+              triggers="mouseenter:mouseleave"
+              (click)="startNewGame(map.id)">Play this game</button>
+    </div>
+  </ng-template>
+
+</ngb-carousel>
+
